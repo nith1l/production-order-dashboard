@@ -1,0 +1,64 @@
+:root {
+  --red: #d32f2f;
+  --yellow: #f9c22e;
+  --blue: #1a56db;
+  --blue-dark: #1747b8;
+  --text: #111827;
+  --muted: #6b7280;
+  --border: #e5e7eb;
+  --bg: #f3f4f6;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; color: var(--text); background: var(--bg); line-height: 1.5; }
+.page { max-width: 1000px; margin: 0 auto; padding: 40px 20px; }
+
+/* Title on the left, Add new on the right */
+.topbar { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+h1 { font-size: 1.6rem; font-weight: 700; margin: 0; }
+.subtitle { margin: 4px 0 0; color: var(--muted); font-size: 0.95rem; }
+
+.btn { font: inherit; font-weight: 500; padding: 9px 16px; border-radius: 8px; border: 1px solid var(--border); background: #fff; color: var(--text); cursor: pointer; transition: background 0.15s; }
+.btn:hover { background: #f9fafb; }
+.btn-primary { background: var(--blue); border-color: var(--blue); color: #fff; white-space: nowrap; }
+.btn-primary:hover { background: var(--blue-dark); }
+.btn:disabled { opacity: 0.6; cursor: not-allowed; }
+:focus-visible { outline: 3px solid #93c5fd; outline-offset: 2px; } /* visible keyboard focus */
+
+/* overflow-x lets the table scroll sideways on small phones */
+.table-wrap { overflow-x: auto; background: #fff; border: 1px solid var(--border); border-radius: 12px; margin-top: 24px; box-shadow: 0 1px 3px rgb(0 0 0 / 0.06); }
+table { width: 100%; border-collapse: collapse; }
+th { background: #f9fafb; color: var(--muted); font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+th, td { padding: 14px 18px; text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap; }
+tbody tr:last-child td { border-bottom: 0; }
+tbody tr:hover { background: #fafafa; }
+td:first-child { font-weight: 600; font-variant-numeric: tabular-nums; }
+.empty { text-align: center; color: var(--muted); padding: 40px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+/* Status: segmented buttons + checkbox */
+.status-cell { display: flex; align-items: center; gap: 16px; }
+.segmented { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+.seg { font: inherit; font-size: 0.875rem; font-weight: 500; border: 0; background: #fff; padding: 6px 14px; cursor: pointer; transition: background 0.15s; }
+.seg + .seg { border-left: 1px solid var(--border); }
+.seg-pending { color: var(--red); }
+.seg-progress { color: #8a6500; }
+.seg-pending:hover:not(:disabled) { background: #fdecea; }
+.seg-progress:hover:not(:disabled) { background: #fef6dc; }
+.seg-pending.active { background: var(--red); color: #fff; }
+.seg-progress.active { background: var(--yellow); color: var(--text); }
+.seg:disabled { opacity: 0.45; cursor: not-allowed; }
+.done { display: inline-flex; align-items: center; gap: 6px; font-size: 0.875rem; color: var(--muted); cursor: pointer; }
+.done input { width: 16px; height: 16px; accent-color: var(--blue); cursor: pointer; }
+
+/* Popup form */
+dialog { border: 0; border-radius: 14px; padding: 28px; width: min(440px, 92vw); box-shadow: 0 20px 50px rgb(0 0 0 / 0.25); }
+dialog::backdrop { background: rgb(17 24 39 / 0.5); }
+dialog h2 { margin: 0 0 8px; font-size: 1.25rem; }
+dialog form { display: grid; gap: 6px; }
+dialog label { font-size: 0.875rem; font-weight: 500; margin-top: 8px; }
+dialog input { font: inherit; padding: 9px 12px; border: 1px solid #d1d5db; border-radius: 8px; }
+dialog input:focus { outline: 3px solid #bfdbfe; border-color: var(--blue); }
+.form-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 20px; }
+.form-errors, .banner { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; padding: 10px 14px; border-radius: 8px; margin-top: 16px; }
+.form-errors p { margin: 0; }
